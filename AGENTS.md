@@ -36,18 +36,34 @@
 значению `AMMONIA_DATA_ROOT`. Не прописывай пользовательские пути и ключи.
 Учитывай старые пути в CSV-описях CAMS и IASI.
 
-* Общие архивы находятся в `data/phase1/`, `data/phase3/`, `data/reference/`
-  и `data/INEMAR/`. Другие источники лежат в `val_padana_ats/data/raw/`.
-* Сохраняй существующие пути в `val_padana_ats/data/processed/`,
-  `val_padana_ats/metadata/` и `val_padana_ats/results/`.
+* Все пути к данным и метаданным отсчитывай от корня репозитория.
+  В `data/raw/` находятся arpa, ats, cams, era5, iasi, inemar, mef и population.
+  Различай CAMS reanalysis и regional, ERA5 phase1, phase3 и hourly.
+  Основной архив IASI находится в `data/raw/iasi/merged_v4r/`.
+* В `data/reference/` хранятся границы ISTAT, GLW4 и справочники.
+  В `data/interim/` лежат геометрические входы CAMS, распакованные
+  ERA5 и разделы environmental_integration. Не удаляй весь этот каталог
+  как кеш. Этап 00 использует подготовленные сетки CAMS.
+* `data/processed/` содержит geography, essential_data, environmental_integration
+  и health_analysis. В `data/reviewed/ats/` сохраняй решения ATS,
+  их валидацию и статусы. `data/reviewed/municipal_support_review.csv`
+  содержит отдельные решения о территориальном покрытии ARPA.
+* В `metadata/` находятся источники, протоколы и манифесты.
+  Описи CAMS и ERA5/IASI читает код из `metadata/01_essential_data/`.
+  При чтении старых описей преобразуй пути через `local_inventory_path`
+  этапов 02 и 04. Не обращайся к внешним путям из исторических манифестов.
+  Не добавляй в Git `data/`, `metadata/` и `.refactor/`.
+* Результаты остаются в `val_padana_ats/results/`. Сохраняй таблицы
+  `tables/02_environmental_analysis/` и `tables/03_health_analysis/`,
+  которые используются следующими этапами.
 * Этап 04 пишет в `results/05_satellite_validation/` внутри `val_padana_ats/`.
   Этап 05 читает оттуда `integration_for_04/` и данные из
   `data/processed/health_analysis/notebook04/`, пишет в
   `results/04_final_synthesis_export/`. Этап 06 использует его `interactive/`.
   Исторические номера в путях, ключах схем и именах файлов сохраняй.
-* Не очищай результаты как кеш. В них есть входы следующих этапов, включая
-  `results/tables/03_health_analysis/final_review/ats_manual_verification.csv`.
-  Сохраняй происхождение и способ проверки решений ATS.
+* Сохраняй происхождение и способ проверки записей из
+  `data/reviewed/ats/ats_manual_verification.csv`. Для проверки SHA-256 в
+  `03_closure_manifest.json` используй роль `review_decisions` и текущий путь.
 
 ## Научная методология
 
@@ -71,8 +87,10 @@
 Сохраняй ноутбуки без outputs, счётчиков выполнения и состояния виджетов.
 Проверяй JSON, синтаксис кодовых ячеек, порядок и ссылки между этапами.
 При переносе сверяй вычислительный код с версией до изменений. При наличии
-локального эталона `.refactor/key_results.csv` проверяй SHA-256 по путям
-от корня. Не обновляй эталон ради устранения расхождений.
+локального эталона `.refactor/key_results.csv` проверяй SHA-256, преобразуя
+старые пути через столбцы old_path и new_path в `.refactor/data_path_map.csv`.
+Для отсутствующих в карте путей используй исходный путь от корня.
+Не обновляй эталон ради устранения расхождений.
 Отдельно сообщай, какие проверки были статическими и какие этапы запускались.
 При полном воспроизведении фиксируй версии окружения и источников,
 проверяй покрытие, выборки, коэффициенты, интервалы и итоговые таблицы.
