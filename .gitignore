@@ -4,6 +4,7 @@
 # Current input data, computed products and local publications
 /data/
 /metadata/
+/outputs/
 /results/
 /articles/
 /val_padana_ats/
