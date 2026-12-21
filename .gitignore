@@ -1,0 +1,75 @@
+# Local baseline and refactoring notes
+/.refactor/
+
+# Current input data, computed products and local publications
+/data/
+/results/
+/articles/
+/val_padana_ats/
+
+# Keep the original downloader visible until its loaders are migrated
+/pipeline/first_approach/02_analyze_phase1_data_grid_weather.ipynb
+/pipeline/first_approach/03_download_drivers_validation_data.ipynb
+
+# Local archives and large scientific formats
+*.zip
+*.tar
+*.gz
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.nc
+*.nc4
+*.grib*
+*.parquet
+*.gpkg
+*.tif
+*.tiff
+*.shp
+*.shx
+*.dbf
+*.zarr/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+.cdsapirc*
+.adsapirc*
+.netrc
+.aws/
+[Aa][Pp][Ii]_[Kk]eys/
+*credentials*.json
+*service-account*.json
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Python, Jupyter and temporary files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.cache/
+.ammonia_*/
+*.tmp
+*.part
+*.swp
+*.log
+*~
+~$*
+
+# macOS
+._*
+.DS_Store
+__MACOSX/
+.Spotlight-V100/
+.Trashes/
