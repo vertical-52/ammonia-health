@@ -1,0 +1,42 @@
+# Reproduce the tested Python stack with conda for the interpreter and pip for wheels.
+name: ammonia-health
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9.22
+  - pip
+  - setuptools>=64
+  - pip:
+      - numpy==1.26.4
+      - pandas==2.2.3
+      - scipy==1.13.1
+      - scikit-learn==1.6.1
+      - statsmodels==0.14.6
+      - geopandas==1.0.1
+      - shapely==2.0.7
+      - pyproj==3.6.1
+      - pyogrio==0.10.0
+      - rasterio==1.4.3
+      - xarray==2024.7.0
+      - netCDF4==1.7.2
+      - h5netcdf==1.8.1
+      - h5py==3.13.0
+      - pyarrow==19.0.1
+      - matplotlib==3.9.4
+      - Pillow==11.2.1
+      - folium==0.12.1
+      - plotly==6.0.1
+      - IPython==8.12.3
+      - ipykernel==6.29.5
+      - nbformat==5.10.4
+      - openpyxl==3.1.5
+      - xlrd==2.0.2
+      - tabulate==0.9.0
+      - requests==2.32.5
+      - urllib3==2.6.3
+      - beautifulsoup4==4.13.4
+      - PyYAML==6.0.2
+      - PyMuPDF==1.26.5
+      - cdsapi==0.7.7
+      - pytest==8.4.2
+      - -e .

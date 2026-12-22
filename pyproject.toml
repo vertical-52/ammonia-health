@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ammonia-health"
+version = "0.1.0"
+description = "Municipal ammonia exposure and health indicators in ATS Val Padana"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.26,<2", "pandas>=2.2,<3", "scipy>=1.13", "scikit-learn>=1.6",
+  "statsmodels>=0.14", "geopandas>=1.0", "shapely>=2", "pyproj>=3.6",
+  "pyogrio>=0.10", "rasterio>=1.4", "xarray>=2024.7", "netCDF4>=1.7",
+  "h5netcdf>=1.3", "h5py>=3.10", "pyarrow>=19", "matplotlib>=3.9",
+  "plotly>=6", "folium>=0.12", "Pillow>=10", "IPython>=8",
+  "openpyxl>=3.1", "xlrd>=2", "PyMuPDF>=1.26", "tabulate>=0.9",
+  "requests>=2.32", "urllib3>=2", "beautifulsoup4>=4.12"
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2"]
+acquire = ["cdsapi>=0.7", "PyYAML>=6"]
+notebook = ["ipykernel>=6", "nbformat>=5.10"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ammonia_health"]
+namespaces = false
+
+[tool.setuptools.package-data]
+ammonia_health = ["templates/[0-9]*.html", "templates/[0-9]*.json", "templates/[0-9]*.md"]

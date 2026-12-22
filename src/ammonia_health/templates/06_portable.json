@@ -1,0 +1,146 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "id": "db3ec6f9",
+   "source": [
+    "# Build Interactive Maps\n",
+    "\n",
+    "Python 3.10+ and a Jupyter kernel. Run All from the unpacked media folder. The source directory supplies the templates and JSON. Default settings verify the original page hashes and create rebuilt/index.html. For custom styling, EXTRA_CSS overrides page styles. Intentional source changes require ALLOW_EDITS. The CSV files are independent exports. Statistical models and upstream processing are outside this build."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "id": "e703ae36",
+   "source": [
+    "## 1 · Locate the package"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "metadata": {},
+   "id": "8e173550",
+   "source": [
+    "from pathlib import Path\n",
+    "import json, hashlib, re, html\n",
+    "ROOT = Path.cwd().resolve()\n",
+    "if not (ROOT/'source/pages.json').is_file():\n",
+    "    ROOT = next((p for p in ROOT.parents if (p/'source/pages.json').is_file()),ROOT)\n",
+    "SRC=ROOT/'source'\n",
+    "def sha(p):\n",
+    "    return hashlib.sha256(p.read_bytes()).hexdigest()\n",
+    "def load(p):\n",
+    "    return json.loads(p.read_text(encoding='utf-8'))\n",
+    "pages=load(SRC/'pages.json')\n",
+    "assert len(pages)==5\n"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "id": "f83b8304",
+   "source": [
+    "## 2 · Appearance and output"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "metadata": {},
+   "id": "e1025485",
+   "source": [
+    "# Optional style overrides. The map palettes are in the layers and meta objects.\n",
+    "EXTRA_CSS = ''  # e.g. 'body { font-family: Georgia, serif !important }'\n",
+    "ALLOW_EDITS = False  # True only after intentional changes to templates or JSON\n",
+    "DEST=ROOT/'rebuilt'\n"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "id": "b21a0df6",
+   "source": [
+    "## 3 · Validate source files"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "metadata": {},
+   "id": "15b123ff",
+   "source": [
+    "checks=load(SRC/'checks.json')\n",
+    "changed=[f for f,d in checks.items() if not (SRC/f).is_file() or sha(SRC/f)!=d]\n",
+    "if changed and not ALLOW_EDITS: raise ValueError(f'Changed or missing source files: {changed}')\n",
+    "print('Source changes',changed)\n"
+   ],
+   "execution_count": null,
+   "outputs": []
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "id": "9dfb8b7f",
+   "source": [
+    "## 4 · Assemble the five standalone pages from templates and JSON"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "metadata": {},
+   "id": "7193a795",
+   "source": [
+    "def assemble(spec):\n",
+    "    page=(SRC/spec['template']).read_bytes().decode()\n",
+    "    for key in spec['datasets']:\n",
+    "        raw=(SRC/(key+'.json')).read_bytes().decode()\n",
+    "        doc=json.loads(raw)\n",
+    "        if key=='atlas':\n",
+    "            assert len(doc['features'])==177 and len(doc['models'])==8\n",
+    "            assert len(doc['dynamic']['cams_nh3'])==len(doc['dates'])\n",
+    "        if key=='chain':assert len(doc['values']['area_km2'])==177\n",
+    "        token='@@DATA_'+key+'@@'\n",
+    "        assert page.count(token)==1\n",
+    "        page=page.replace(token,raw.replace('</','<\\\\/'))\n",
+    "    if EXTRA_CSS:\n",
+    "        page=page.replace('</style>','</style><style>'+EXTRA_CSS+'</style>',1) if '</style>' in page else page.replace('</head>','<style>'+EXTRA_CSS+'</style></head>',1)\n",
+    "    return page\n",
+    "def build(dest):\n",
+    "    web=dest/'interactive'\n",
+    "    web.mkdir(parents=True,exist_ok=True)\n",
+    "    links=[]\n",
+    "    for spec in pages:\n",
+    "        file=web/spec['name']\n",
+    "        content=assemble(spec)\n",
+    "        if '@@DATA_' in content:raise ValueError(file)\n",
+    "        if not (ALLOW_EDITS or EXTRA_CSS) and hashlib.sha256(content.encode()).hexdigest()!=spec['sha256']:\n",
+    "            raise ValueError('Round-trip mismatch '+file.name)\n",
+    "        file.write_bytes(content.encode())\n",
+    "        links.append(f'<a href=\"interactive/{file.name}\">{html.escape(spec[\"title\"])} →</a>')\n",
+    "    if (dest.parent/'docs/visualisations.html').is_file():\n",
+    "        links.append('<a href=\"../docs/visualisations.html\">Maps and data</a>')\n",
+    "    (dest/'index.html').write_text('<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Ammonia | Val Padana</title><style>body{background:#edf4f5;color:#142e40;font:17px/1.5 system-ui;max-width:820px;margin:7vh auto;padding:24px}a{display:block;color:#07695e;background:white;padding:18px;margin:10px 0;border-radius:8px;text-decoration:none}a:hover{background:#d3eee7}</style><small>CREMONA &amp; MANTOVA　 /　177 MUNICIPALITIES</small><h1>Ammonia, air pollution and health</h1>'+''.join(links),encoding='utf-8')\n",
+    "    for f in web.glob('0*.html'):\n",
+    "        for link in re.findall(r'<a\\s+[^>]*?href=[\"\\']([.\\w/-]+\\.(?:html|md))',f.read_text(encoding='utf8')):\n",
+    "            if not (web/link).is_file():raise ValueError(link)\n",
+    "    print('Five pages ready',dest/'index.html')\n",
+    "build(DEST)\n"
+   ],
+   "execution_count": null,
+   "outputs": []
+  }
+ ],
+ "nbformat": 4,
+ "nbformat_minor": 5,
+ "metadata": {
+  "kernelspec": {
+   "name": "python3",
+   "language": "python",
+   "display_name": "Python 3"
+  }
+ }
+}

@@ -5,13 +5,28 @@
 /data/
 /metadata/
 /outputs/
+**/ats_manual_verification.csv
+**/ats_source_review.html
+**/ats_review_validation.csv
+**/selected_source_review_status.csv
 /results/
 /articles/
 /val_padana_ats/
 
-# Keep the original downloader visible until its loaders are migrated
-/pipeline/first_approach/02_analyze_phase1_data_grid_weather.ipynb
-/pipeline/first_approach/03_download_drivers_validation_data.ipynb
+# Retired notebooks are archived locally under .refactor/archive/.
+/pipeline/first_approach/
+
+# Editable builds and test artefacts
+*.egg-info/
+/build/
+/dist/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+*.whl
+*.conda
+*.local.yml
 
 # Local archives and large scientific formats
 *.zip
