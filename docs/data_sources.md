@@ -22,7 +22,7 @@ Supply the INEMAR workbooks `1_comb-ms-comune.xlsx` and `2_comb-att-provincia.xl
 
 The twelve local GLW4 rasters have 102 columns and 42 rows in EPSG:4326. Their pixel spacing is 5 arc-minutes on both axes. It is an angular spacing whose physical width varies with latitude. Within each of six species, the 1km and 10km files have matching SHA-256 digests. Stage 01 uses cattle, pigs and chickens at native resolution. The separate article table is a contextual reference.
 
-## ATS extraction and AI-assisted review
+## ATS extraction and source verification
 
 Stage 01 extracts published, aggregate health estimates from two provincial ATS profiles. The reference analysis contains 4,699 eligible estimates drawn from the 177-municipality study area. The review file records decisions about selected published values. It is distinct from the original reports and the full extracted dataset.
 
@@ -30,9 +30,9 @@ The reference run reported 50 valid confirmations out of 50 selected estimates. 
 
 The 50 records were selected from the primary model diagnostics using the five largest Cook’s distances in each fit and all rows with Cook’s distance above 4/n, then deduplicated by outcome ID. The sample contains 42 Cremona records and eight Mantova records. Selection was based on model influence, so it is unsuitable for estimating an extraction error rate.
 
-Every record identifies the reviewer as `ChatGPT (AI-assisted PDF source review)` and carries the recorded review date 8 December 2026. The notes report checks against rendered pages of the original PDFs. They document the municipality, indicator, period, units, published estimate, case count where available and confidence limits. The notes also carry the SHA-256 digest of the cited PDF. The project audit matched all 50 recorded digests to the two local source PDFs. The records contain no independent human sign-off.
+Every record identifies the reviewer as `Automated PDF source review` and carries the recorded review date 8 December 2026. The notes report checks against rendered pages of the original PDFs. They document the municipality, indicator, period, units, published estimate, case count where available and confidence limits. The notes also carry the SHA-256 digest of the cited PDF. The project audit matched all 50 recorded digests to the two local source PDFs. The records contain no independent human sign-off.
 
-Stage 03 checks identifiers, fingerprints, review evidence fields and dates before counting confirmed decisions. The 50 confirmations therefore describe this selected, AI-assisted source review. It covers four indicators and leaves the remaining extracted estimates outside the selected review.
+Stage 03 checks identifiers, fingerprints, review evidence fields and dates before counting confirmed decisions. The 50 confirmations therefore describe this selected, automated source review. It covers four indicators and leaves the remaining extracted estimates outside the selected review.
 
 ## Distribution boundary
 

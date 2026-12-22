@@ -341,7 +341,7 @@ environmental estimates with different spatial and temporal
 supports. Residual confounding, exposure uncertainty and
 limitations of the published health indicators remain.
 
-Selected AI-assisted source checks are documented separately
+Selected source checks are documented separately
 from independent human verification.
 
 Local source archives, review decisions, API credentials,

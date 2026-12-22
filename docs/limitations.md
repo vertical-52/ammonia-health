@@ -16,6 +16,6 @@ Exposure estimates combine products with different supports. CAMS represents gri
 
 ## Review and release
 
-A positive check on a selected source value does not validate every extracted indicator. AI-assisted review is not an independent clinical assessment. Review records must distinguish automated comparison, human confirmation and unresolved cases.
+A positive check on a selected source value does not validate every extracted indicator. Source verification does not constitute an independent clinical assessment. Review records must distinguish automated comparison, human confirmation and unresolved cases.
 
 Reproducing an analysis from a local snapshot does not establish that provider APIs, product versions, licences or download links will remain available. Audit source rights and inspect derived dashboard payloads before distribution. The project does not confer redistribution rights over third-party materials.
